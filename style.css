@@ -46,6 +46,16 @@ body {
   border-color: rgba(255, 255, 255, 0.7);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
 }
+#container input[type="text"],
+#container button#submit {
+  width: 100%;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
 #submit {
   margin-left: 15px;
@@ -217,6 +227,14 @@ li button:active {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+#taskList li span:first-child {
+  flex: 1 1 100% ;
+  word-break: normal;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 .calendar-weekday {
   text-align: center;
@@ -245,4 +263,28 @@ li button:active {
   letter-spacing: 0.5px;
   color: #3a3a5c;
   
+}
+@media (max-width: 480px) {
+  #container, #calendar {
+    width: 95%;
+    padding: 1rem;
+  }
+  #container input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #container button#submit {
+    width: 100%;
+  }
+
+  .task-date {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  #taskList li button {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
 }
