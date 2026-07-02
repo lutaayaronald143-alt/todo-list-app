@@ -1,0 +1,248 @@
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
+  flex-direction: row;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* ===== Glass container ===== */
+#container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  padding: 2rem;
+  width: 90%;
+  max-width: 420px;
+}
+
+/* ===== Input row ===== */
+#container input[type="text"] {
+  width: 60%;
+  height: 38px;
+  padding: 0px 15px;         
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}
+
+#container input[type="text"]:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+#submit {
+  margin-left: 15px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgb(86, 85, 85);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+#submit:hover {
+  background-color: #4caf50;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+#submit:active {
+  transform: translateY(0);
+}
+
+/* ===== Task list ===== */
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0 0;
+  width: 100%;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  box-sizing: border-box;
+  transition: background 0.3s ease;
+}
+
+li:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Task text */
+li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: rgb(12, 11, 11);
+  font-size: 0.95rem;
+}
+
+li span.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Checkbox */
+li input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: #4caf50;
+  cursor: pointer;
+}
+
+/* Delete button */
+li button {
+  flex-shrink: 0;
+  background: rgba(255, 80, 80, 0.2);
+  color: rgb(12, 12, 12);
+  border: 1px solid rgba(255, 80, 80, 0.4);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+li button:hover {
+  background: rgba(255, 80, 80, 0.5);
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+li button:active {
+  transform: scale(0.97);
+}
+
+#calendar {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  padding: 1.5rem;
+  width: 300px;
+}
+#calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.calendar-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.calendar-cell.empty {
+  background: transparent;
+}
+
+#calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#calendarHeader button {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#calendarHeader h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.calendar-cell.selected {
+  background: rgba(255, 255, 255, 0.4);
+  font-weight: bold;
+}
+
+.task-date{
+  font-size: 12px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  margin-left: 8px;
+  white-space: nowrap;
+  color: inherit;
+  opacity: 0.7;
+  margin-left: 6px;
+}
+#taskList li{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.calendar-weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0.7;
+  padding-bottom: 4px;
+}
+#calendarHeader button{
+  font-size: 25px;
+}
+#calendarHeader h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #3a3a5c;
+}
+#calendarHeader h2 {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+#todoTitle {
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #3a3a5c;
+  
+}
